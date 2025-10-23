@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Registro de estado de ánimo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      :root {
+        --primary: #0077b6;
+        --accent: #00b4d8;
+        --danger: #ef476f;
+        --bg1: #f9fbff;
+        --bg2: #e6f7ff;
+        --text: #2b2d42;
+        --card: #ffffff;
+        --shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, var(--bg1), var(--bg2));
+        color: var(--text);
+      }
+      header {
+        background: var(--primary);
+        color: white;
+        padding: 1.25rem 1rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.6rem;
+      }
+      header p {
+        margin: 0.5rem 0 0;
+        opacity: 0.9;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .card {
+        background: var(--card);
+        padding: 1.25rem;
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      label {
+        display: block;
+        margin-top: 0.8rem;
+        font-weight: 600;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 0.65rem;
+        margin-top: 0.35rem;
+        border: 1px solid #dfe3e6;
+        border-radius: 8px;
+        font-size: 1rem;
+        background: #fbfdff;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 90px;
+      }
+      .checks {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 0.35rem;
+      }
+      .check-item {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+
+      .btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-top: 1rem;
+      }
+      button {
+        padding: 0.7rem 1.1rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.08s ease, filter 0.2s ease;
+        box-shadow: var(--shadow);
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      .btn-save {
+        background: var(--accent);
+        color: white;
+      }
+      .btn-save:hover {
+        filter: brightness(1.05);
+      }
+      .btn-clear {
+        background: var(--danger);
+        color: white;
+      }
+      .btn-clear:hover {
+        filter: brightness(1.05);
+      }
+
+      #mensajeMotivacional {
+        margin-top: 1rem;
+        font-weight: 600;
+        color: var(--primary);
+        font-size: 1.05rem;
+        background: #f0fbff;
+        border-left: 4px solid var(--accent);
+        padding: 0.6rem 0.75rem;
+        border-radius: 8px;
+      }
+      ul {
+        padding-left: 1rem;
+        margin: 0;
+      }
+      li {
+        margin-bottom: 0.5rem;
+        line-height: 1.4;
+      }
+
+      canvas {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 0.5rem;
+      }
+
+      /* Footer */
+      .special-footer {
+        background: #001d3d;
+        color: #f1f1f1;
+        padding: 2rem;
+        margin-top: 2rem;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1.5rem;
+        font-size: 0.9rem;
+      }
+      .special-footer a {
+        color: #00b4d8;
+        text-decoration: none;
+      }
+      .special-footer a:hover {
+        text-decoration: underline;
+      }
+      .special-footer .credit {
+        margin-top: 0.5rem;
+        font-style: italic;
+      }
+      .jos-icons {
+        display: flex;
+        gap: 12px;
+      }
+      .jos-icons .icon svg {
+        width: 20px;
+        height: 20px;
+        fill: #f1f1f1;
+      }
+      .footer-links p {
+        margin: 0.3rem 0;
+      }
+
+      @media (max-width: 800px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        header h1 {
+          font-size: 1.35rem;
+        }
+        body {
+          font-size: 15px;
+        }
+        .btns {
+          flex-direction: column;
+        }
+        button {
+          width: 100%;
+        }
+        .special-footer {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>📖 Registro de estado de ánimo</h1>
+      <p>
+        Registra tus emociones y actividades, observa tu semana y reinicia
+        cuando quieras en el botón "Borrar todo"
+      </p>
+    </header>
+    <div class="container">
+      <div class="card">
+        <div class="grid-2">
+          <div>
+            <label>Fecha</label>
+            <input type="date" id="fecha" />
+          </div>
+          <div>
+            <label>Hora</label>
+            <select id="hora"></select>
+          </div>
+        </div>
+
+        <label style="margin-top: 1rem">Actividades</label>
+        <div class="checks">
+          <label class="check-item"
+            ><input type="checkbox" value="Ejercicio" /> Ejercicio</label
+          >
+          <label class="check-item"
+            ><input type="checkbox" value="Estudio" /> Estudio</label
+          >
+          <label class="check-item"
+            ><input type="checkbox" value="Trabajo" /> Trabajo</label
+          >
+          <label class="check-item"
+            ><input type="checkbox" value="Socializar" /> Socializar</label
+          >
+          <label class="check-item"
+            ><input type="checkbox" id="otraCheck" value="Otra" /> Otra</label
+          >
+        </div>
+        <input
+          type="text"
+          id="otraActividad"
+          placeholder="Describe la actividad..."
+          style="display: none; margin-top: 0.5rem"
+        />
+
+        <div class="grid-2" style="margin-top: 1rem">
+          <div>
+            <label>Ánimo</label>
+            <select id="animo">
+              <option>😊 Feliz</option>
+              <option>😐 Neutral</option>
+              <option>😔 Triste</option>
+              <option>😡 Estresado</option>
+            </select>
+          </div>
+          <div>
+            <label>Reflexión</label>
+            <textarea
+              id="reflexion"
+              rows="3"
+              placeholder="¿Qué pasó hoy? ¿Qué aprendiste de tu emoción?"
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button class="btn-save" onclick="guardarEntrada()">
+            Guardar entrada
+          </button>
+          <button class="btn-clear" onclick="borrarTodo()">Borrar todo</button>
+        </div>
+        <div id="mensajeMotivacional"></div>
+      </div>
+
+      <div class="card">
+        <h2>Entradas</h2>
+        <ul id="entradas"></ul>
+      </div>
+
+      <div class="card">
+        <h2>Seguimiento semanal</h2>
+        <canvas id="graficoSemanal" height="220"></canvas>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+      // Poblar lista de horas (intervalos de 30 minutos)
+      const horaSelect = document.getElementById("hora");
+      for (let h = 0; h < 24; h++) {
+        for (let m = 0; m < 60; m += 30) {
+          const hh12 = h % 12 === 0 ? 12 : h % 12;
+          const ampm = h < 12 ? "AM" : "PM";
+          const mm = m === 0 ? "00" : m.toString().padStart(2, "0");
+          const option = document.createElement("option");
+          option.value = `${hh12}:${mm} ${ampm}`;
+          option.textContent = `${hh12}:${mm} ${ampm}`;
+          horaSelect.appendChild(option);
+        }
+      }
+
+      // Mostrar/ocultar campo "Otra actividad"
+      document
+        .getElementById("otraCheck")
+        .addEventListener("change", function () {
+          document.getElementById("otraActividad").style.display = this.checked
+            ? "block"
+            : "none";
+        });
+
+      // Guardar entrada
+      function guardarEntrada() {
+        const fecha =
+          document.getElementById("fecha").value ||
+          new Date().toISOString().split("T")[0];
+        const hora = document.getElementById("hora").value;
+        const animo = document.getElementById("animo").value;
+        const reflexion = document.getElementById("reflexion").value.trim();
+
+        const actividades = [
+          ...document.querySelectorAll("input[type=checkbox]:checked"),
+        ].map((cb) => cb.value);
+        if (actividades.includes("Otra")) {
+          const otraDesc = document
+            .getElementById("otraActividad")
+            .value.trim();
+          if (otraDesc) {
+            actividades[actividades.indexOf("Otra")] = `Otra: ${otraDesc}`;
+          }
+        }
+
+        const entrada = { fecha, hora, animo, actividades, reflexion };
+
+        const entradas = JSON.parse(localStorage.getItem("entradas")) || [];
+        entradas.push(entrada);
+        localStorage.setItem("entradas", JSON.stringify(entradas));
+
+        mostrarEntradas();
+        dibujarGrafico();
+        mostrarMensaje(animo);
+
+        // Limpieza suave del formulario (excepto fecha/hora)
+        document.getElementById("reflexion").value = "";
+        document
+          .querySelectorAll("input[type=checkbox]")
+          .forEach((cb) => (cb.checked = false));
+        document.getElementById("otraActividad").style.display = "none";
+        document.getElementById("otraActividad").value = "";
+      }
+
+      // Mostrar lista de entradas
+      function mostrarEntradas() {
+        const entradas = JSON.parse(localStorage.getItem("entradas")) || [];
+        const lista = document.getElementById("entradas");
+        lista.innerHTML = "";
+        entradas.forEach((e) => {
+          const li = document.createElement("li");
+          const acts =
+            e.actividades && e.actividades.length
+              ? e.actividades.join(", ")
+              : "—";
+          const note = e.reflexion ? ` | Nota: ${e.reflexion}` : "";
+          li.textContent = `${e.fecha} ${e.hora} — Ánimo: ${e.animo}, Actividades: ${acts}${note}`;
+          lista.appendChild(li);
+        });
+      }
+
+      // Convertir ánimo a puntaje
+      function scoreDeAnimo(animo) {
+        if (animo.includes("Feliz")) return 5;
+        if (animo.includes("Neutral")) return 3;
+        if (animo.includes("Triste")) return 2;
+        if (animo.includes("Estresado")) return 1;
+        return 0;
+      }
+
+      // Datos semanales
+      function obtenerDatosSemanales() {
+        const entradas = JSON.parse(localStorage.getItem("entradas")) || [];
+        const dias = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+        const puntajes = Array(7).fill(0);
+        const conteo = Array(7).fill(0);
+
+        entradas.forEach((e) => {
+          const d = new Date(e.fecha);
+          const dia = d.getDay();
+          const score = scoreDeAnimo(e.animo);
+          puntajes[dia] += score;
+          conteo[dia] += 1;
+        });
+
+        const promedio = puntajes.map((s, i) =>
+          conteo[i] ? +(s / conteo[i]).toFixed(2) : 0
+        );
+        return { dias, promedio };
+      }
+
+      // Dibujar gráfico (Chart.js)
+      let miGrafico;
+      function dibujarGrafico() {
+        const datos = obtenerDatosSemanales();
+        const ctx = document.getElementById("graficoSemanal").getContext("2d");
+        if (miGrafico) miGrafico.destroy();
+        miGrafico = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: datos.dias,
+            datasets: [
+              {
+                label: "Ánimo (1–5)",
+                data: datos.promedio,
+                borderColor: "#ff9f1c",
+                backgroundColor: "rgba(255,159,28,0.18)",
+                pointBackgroundColor: "#ff9f1c",
+                pointRadius: 4,
+                fill: true,
+                tension: 0.35,
+              },
+            ],
+          },
+          options: {
+            plugins: {
+              legend: { display: true },
+            },
+            scales: {
+              y: { min: 0, max: 5, ticks: { stepSize: 1 } },
+            },
+          },
+        });
+      }
+
+      // Mensajes motivacionales
+      function mostrarMensaje(animo) {
+        let msg = "";
+        if (animo.includes("Feliz"))
+          msg = "🌟 Sigue brillando, tu alegría también inspira a otros.";
+        else if (animo.includes("Neutral"))
+          msg =
+            "🌱 Paso a paso. Los días tranquilos también construyen tu camino.";
+        else if (animo.includes("Triste"))
+          msg =
+            "💙 Respira. Este momento pasará y ya estás cuidándote al registrarlo.";
+        else if (animo.includes("Estresado"))
+          msg = "☀️ Pausa breve, hidrátate, estira. Tu bienestar es prioridad.";
+
+        document.getElementById("mensajeMotivacional").textContent = msg;
+      }
+
+      // Borrar todo
+      function borrarTodo() {
+        const ok = confirm(
+          "¿Seguro que deseas borrar todas las entradas? Esta acción no se puede deshacer."
+        );
+        if (!ok) return;
+        localStorage.removeItem("entradas");
+        document.getElementById("mensajeMotivacional").textContent = "";
+        mostrarEntradas();
+        dibujarGrafico();
+      }
+
+      // Inicialización
+      mostrarEntradas();
+      dibujarGrafico();
+    </script>
+
+    <div class="container">
+      <!-- Aquí va el formulario, entradas y gráfico (idéntico al que ya tienes) -->
+    </div>
+
+    <!-- Special Josbrevar07 footer (integrated) -->
+    <div
+      class="special-footer"
+      id="jos-footer"
+      role="contentinfo"
+      aria-label="Footer especial Josbrevar07"
+    >
+      <div class="small">
+        Universidad Fidélitas. Diseño y planeamiento curricular. Estudiantes:
+        María del Mar Alvarado Montero, Samantha Tatiana Brenes Saborío y Josué
+        Brenes Vargas. El currículo basado en STEM+H. Profesor, Leyberth
+        Fernández Osorno.
+        <div class="credit">Designed by: Josbrevar07.</div>
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-width: 220px;
+          "
+        >
+          <div class="jos-icons" aria-label="Redes sociales">
+            <a
+              class="icon"
+              href="https://walink.co/341b8e"
+              target="_blank"
+              rel="noopener"
+              aria-label="WhatsApp"
+            >
+              <!-- WhatsApp SVG -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"
+                />
+              </svg>
+            </a>
+            <a
+              class="icon"
+              href="https://www.instagram.com/josbrevar07/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+            >
+              <!-- Instagram SVG -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"
+                />
+              </svg>
+            </a>
+            <a
+              class="icon"
+              href="https://www.facebook.com/josue.brenesvargas"
+              target="_blank"
+              rel="noopener"
+              aria-label="Facebook"
+            >
+              <!-- Facebook SVG -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8 0C3.58 0 0 3.58 0 8c0 3.93 2.86 7.19 6.58 7.88v-5.57H4.69V8h1.89V6.24c0-1.87 1.1-2.89 2.78-2.89.81 0 1.66.15 1.66.15v1.83h-.94c-.93 0-1.22.58-1.22 1.17V8h2.08l-.33 2.31H8.87v5.57C12.14 15.19 16 11.93 16 8c0-4.42-3.58-8-8-8z"
+                />
+              </svg>
+            </a>
+            <a
+              class="icon"
+              href="https://www.youtube.com/@josbrevar0773"
+              target="_blank"
+              rel="noopener"
+              aria-label="YouTube"
+            >
+              <!-- YouTube SVG -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"
+                />
+              </svg>
+            </a>
+            <a
+              class="icon"
+              href="https://josbrevar07.github.io/blog_del_profe_josue_2.0/"
+              target="_blank"
+              rel="noopener"
+              aria-label="Blog"
+            >
+              <!-- Blog SVG -->
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="currentColor"
+                viewBox="0 0 16 16"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M16 8a8 8 0 0 1-7.022 7.94l1.902-7.098a3 3 0 0 0 .05-1.492A3 3 0 0 0 10.237 6h5.511A8 8 0 0 1 16 8M0 8a8 8 0 0 0 7.927 8l1.426-5.321a3 3 0 0 1-.723.255 3 3 0 0 1-1.743-.147 3 3 0 0 1-1.043-.7L.633 4.876A8 8 0 0 0 0 8m5.004-.167L1.108 3.936A8.003 8.003 0 0 1 15.418 5H8.066a3 3 0 0 0-1.252.243 2.99 2.99 0 0 0-1.81 2.59M8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4"
+                />
+              </svg>
+            </a>
+          </div>
+      </div>
+
+      <div
+        style="
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          min-width: 220px;
+        "
+      >
+        <div class="jos-icons" aria-label="Redes sociales">
+          <!-- Aquí van los íconos de WhatsApp, Instagram, Facebook, YouTube y Blog -->
+          <!-- (los mismos SVG que me compartiste, ya integrados en el footer) -->
+        </div>
+
+        <div class="footer-links" aria-label="Enlaces">
+          <p>
+            <a
+              href="https://clases-de-manejo-personalizadas.com/"
+              target="_blank"
+              rel="noopener"
+              >Clases de manejo personalizadas, página web</a
+            >
+          </p>
+          <p>
+            <a
+              href="https://josbrevar07.github.io/servicio_de_impresiones/"
+              target="_blank"
+              rel="noopener"
+              >Servicio de impresiones a domicilio, página web</a
+            >
+          </p>
+          <p>
+            <a
+              href="https://josbrevar07.github.io/learning_any_language/"
+              target="_blank"
+              rel="noopener"
+              >Learning Any Language, página web</a
+            >
+          </p>
+          <p>
+            <a
+              href="https://www.ivettenutricionista.com/"
+              target="_blank"
+              rel="noopener"
+              >Consultorio de Nutrición, página web</a
+            >
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
